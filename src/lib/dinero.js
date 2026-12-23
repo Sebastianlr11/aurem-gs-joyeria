@@ -97,6 +97,17 @@ export const laVentaEntro = (pedido, estado = pedido?.status) =>
   estado === 'pagado' || (esContraentrega(pedido) && estado === 'entregado');
 
 /**
+ * El estado con el que nace un pedido cargado a mano en el panel.
+ *
+ * La misma regla que `create-preference` para la web: un contraentrega sin
+ * abono nace `confirmado`, porque no hay ningún pago que esperar y `pendiente`
+ * no cuenta como venta viva. Todo lo demás nace `pendiente` hasta que alguien
+ * compruebe que la plata entró. Si vuelve el abono, esto cambia con él.
+ */
+export const estadoInicialDe = (metodo) =>
+  esContraentrega({ payment_method: metodo }) ? 'confirmado' : 'pendiente';
+
+/**
  * Un pedido que sigue vivo: alguien se comprometió y la historia no ha
  * terminado.
  *

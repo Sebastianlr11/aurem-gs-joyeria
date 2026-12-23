@@ -17,6 +17,7 @@
 import { describe, it, expect } from 'vitest';
 import {
     laVentaEntro,
+    estadoInicialDe,
     esContraentrega,
     recibidoDe,
     porCobrarDe,
@@ -192,6 +193,20 @@ describe('porCobrarDe', () => {
        negativo que se reste de otros pedidos y descuadre el total. */
     it('nunca es negativo, aunque el abono anotado sea mayor que el precio', () => {
         expect(porCobrarDe(contraentrega('enviado', PRECIO * 2))).toBe(0);
+    });
+});
+
+describe('estadoInicialDe', () => {
+    /* Hasta el 22 de diciembre de 2026 el formulario del panel los creaba
+       `pendiente`, y no contaban como venta si nadie se acordaba de moverlos. */
+    it('un contraentrega cargado a mano nace contando como venta', () => {
+        expect(estadoInicialDe('contraentrega')).toBe('confirmado');
+        expect(estaVivo({ status: estadoInicialDe('contraentrega') })).toBe(true);
+    });
+
+    it('lo que se paga por adelantado espera a que entre la plata', () => {
+        ['mercadopago', 'nequi', 'daviplata', 'transferencia', 'efectivo'].forEach(m =>
+            expect(estadoInicialDe(m), m).toBe('pendiente'));
     });
 });
 
