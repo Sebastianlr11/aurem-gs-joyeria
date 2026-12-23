@@ -30,7 +30,7 @@ const TermsOfService = () => (
       <div className="legal-header">
         <span className="section-label">Legal</span>
         <h1>Términos de Servicio</h1>
-        <p>Última actualización: agosto de 2026</p>
+        <p>Última actualización: diciembre de 2026</p>
       </div>
 
       <div className="legal-body">
@@ -53,8 +53,7 @@ const TermsOfService = () => (
           <ul>
             <li><strong>Sólo en Bogotá.</strong> Al resto del país se despacha con el pago hecho por adelantado.</li>
             <li><strong>Sólo hasta $500.000.</strong> Por encima de ese monto la pieza se paga en línea antes de despacharse.</li>
-            <li><strong>Pide un abono de $20.000</strong>, que es el valor del envío y se paga en línea al hacer el pedido. Ese abono <strong>se descuenta del total</strong>: al recibir la pieza pagas en efectivo únicamente el saldo. No es un cobro adicional.</li>
-            <li>El abono existe porque la transportadora cobra el envío aunque el pedido se rechace en la puerta. Si el pedido se cancela por causa nuestra, el abono se devuelve completo.</li>
+            <li><strong>Sin pago por adelantado.</strong> Pagas el total en efectivo al recibir la pieza.</li>
           </ul>
         </Section>
 

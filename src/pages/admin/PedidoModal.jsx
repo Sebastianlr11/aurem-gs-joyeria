@@ -19,7 +19,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { supabase } from '../../lib/supabase';
 import { fotoProducto } from '../../lib/fotoProducto';
-import { laVentaEntro } from '../../lib/dinero';
+import { estadoInicialDe, laVentaEntro } from '../../lib/dinero';
 import { CARRIERS, ORDER_STATUSES, STATUS_META } from './secciones/comunes';
 
 /* Los estados y las transportadoras salen de `comunes.js`, no de una lista
@@ -82,7 +82,7 @@ const numero = (v) => {
 const VACIO = {
     customer_name: '', customer_phone: '', customer_email: '',
     product_id: '', product_name: '', amount: '',
-    status: 'pendiente', payment_method: 'contraentrega',
+    status: estadoInicialDe('contraentrega'), payment_method: 'contraentrega',
     notes: '', carrier: '', tracking_number: '',
     shipping_address: '', shipping_city: '', shipping_department: '',
     costo_taller: '', costo_envio: '',
@@ -216,7 +216,17 @@ export default function PedidoModal({ order, products = [], onClose, onSaved, in
        escribir. */
     const [montoTocado, setMontoTocado] = useState(isEdit);
 
+    /* Lo mismo con el estado: en un pedido nuevo sigue al método de pago
+       hasta que alguien lo elige a mano. Al editar no se mueve solo nunca. */
+    const [estadoTocado, setEstadoTocado] = useState(isEdit);
+
     const set = (k, v) => setForm(f => ({ ...f, [k]: v }));
+
+    const elegirPago = (metodo) => setForm(f => ({
+        ...f,
+        payment_method: metodo,
+        status: estadoTocado ? f.status : estadoInicialDe(metodo),
+    }));
 
     useEffect(() => {
         const alTeclear = (e) => { if (e.key === 'Escape') onClose(); };
@@ -659,7 +669,7 @@ export default function PedidoModal({ order, products = [], onClose, onSaved, in
                                     <button
                                         key={s} type="button"
                                         className={`pd-ficha${form.status === s ? ' pd-ficha--on' : ''}`}
-                                        onClick={() => set('status', s)}
+                                        onClick={() => { setEstadoTocado(true); set('status', s); }}
                                     >
                                         {STATUS_META[s]?.label ?? s}
                                     </button>
@@ -673,7 +683,7 @@ export default function PedidoModal({ order, products = [], onClose, onSaved, in
                                     <button
                                         key={p.id} type="button"
                                         className={`pd-ficha${form.payment_method === p.id ? ' pd-ficha--on' : ''}`}
-                                        onClick={() => set('payment_method', p.id)}
+                                        onClick={() => elegirPago(p.id)}
                                     >
                                         {p.label}
                                     </button>
